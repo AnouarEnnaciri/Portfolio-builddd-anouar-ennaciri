@@ -1,112 +1,180 @@
 (() => {
   "use strict";
 
-  const root = document.documentElement;
   const header = document.getElementById("site-header");
   const menuBtn = document.getElementById("menu-btn");
-  const menu = document.getElementById("mobile-menu");
+  const nav = document.getElementById("primary-nav");
+  const desktop = window.matchMedia("(min-width: 960px)");
 
   /* ---------- mobile menu ---------- */
 
   function setMenu(open) {
+    if (!menuBtn || !nav) return;
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.hidden = !open;
+    nav.classList.toggle("is-open", open);
   }
 
-  menuBtn.addEventListener("click", () => {
-    setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
-  });
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+    });
 
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
-  });
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
-      setMenu(false);
-      menuBtn.focus();
-    }
-  });
-
-  window.matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
-    if (event.matches) setMenu(false);
-  });
-
-  /* ---------- header border + scroll progress rail ---------- */
-
-  let ticking = false;
-
-  function onScroll() {
-    const max = root.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    root.style.setProperty("--p", progress.toFixed(4));
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-    ticking = false;
-  }
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(onScroll);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        menuBtn.focus();
       }
-    },
-    { passive: true }
-  );
-  window.addEventListener("resize", onScroll, { passive: true });
-  onScroll();
+    });
 
-  /* ---------- current section in nav + rail ---------- */
-
-  const sections = Array.from(document.querySelectorAll("main section[id]"));
-  const navLinks = Array.from(
-    document.querySelectorAll(".nav-desktop a, .nav-mobile a, .rail a")
-  );
-
-  function setActive(id) {
-    navLinks.forEach((link) => {
-      if (link.getAttribute("href") === "#" + id) {
-        link.setAttribute("aria-current", "true");
-      } else {
-        link.removeAttribute("aria-current");
+    document.addEventListener("click", (event) => {
+      if (
+        menuBtn.getAttribute("aria-expanded") === "true" &&
+        !nav.contains(event.target) &&
+        !menuBtn.contains(event.target)
+      ) {
+        setMenu(false);
       }
+    });
+
+    desktop.addEventListener("change", (event) => {
+      if (event.matches) setMenu(false);
     });
   }
 
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
+  /* ---------- header border once the page scrolls ---------- */
+
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- current section in the navigation ---------- */
+
+  const navLinks = nav ? Array.from(nav.querySelectorAll('ul a[href^="#"]')) : [];
+  const tracked = navLinks
+    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+    .filter(Boolean);
+
+  function setActive(id) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  if ("IntersectionObserver" in window && tracked.length) {
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-45% 0px -50% 0px" }
     );
-    sections.forEach((section) => sectionObserver.observe(section));
-  } else {
-    setActive("profile");
+    tracked.forEach((section) => observer.observe(section));
+
+    const hero = document.getElementById("top");
+    if (hero) {
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActive("");
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      ).observe(hero);
+    }
   }
 
-  /* ---------- draw diagram connectors once, when they enter view ---------- */
+  /* ---------- screenshot and video viewer ---------- */
 
-  const diagrams = Array.from(document.querySelectorAll(".sec-fig"));
+  const viewer = document.getElementById("viewer");
+  const media = document.getElementById("viewer-media");
+  const caption = document.getElementById("viewer-caption");
+  let lastTrigger = null;
 
-  if ("IntersectionObserver" in window) {
-    const drawObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-drawn");
-            drawObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    diagrams.forEach((figure) => drawObserver.observe(figure));
-  } else {
-    diagrams.forEach((figure) => figure.classList.add("is-drawn"));
+  function openViewer(node, text, label) {
+    if (!viewer || typeof viewer.showModal !== "function") return false;
+    media.replaceChildren(node);
+    caption.replaceChildren();
+    if (text) caption.append(text);
+    viewer.setAttribute("aria-label", label);
+    viewer.showModal();
+    return true;
   }
+
+  function closeViewer() {
+    if (viewer && viewer.open) viewer.close();
+  }
+
+  if (viewer) {
+    viewer.addEventListener("close", () => {
+      const video = media.querySelector("video");
+      if (video) video.pause();
+      media.replaceChildren();
+      if (lastTrigger) lastTrigger.focus();
+    });
+
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer || event.target.closest("[data-close]")) closeViewer();
+    });
+  }
+
+  document.querySelectorAll("[data-viewer]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const source = trigger.querySelector("img");
+      const img = new Image();
+      img.src = trigger.dataset.viewer;
+      img.alt = source ? source.alt : "";
+      if (trigger.dataset.viewerW) img.width = Number(trigger.dataset.viewerW);
+      if (trigger.dataset.viewerH) img.height = Number(trigger.dataset.viewerH);
+      const full = document.createElement("a");
+      full.href = trigger.dataset.viewer;
+      full.textContent = "Open full size";
+      full.target = "_blank";
+      full.rel = "noopener";
+      const text = document.createDocumentFragment();
+      text.append((trigger.dataset.caption || "") + " ", full, ".");
+
+      lastTrigger = trigger;
+      if (!openViewer(img, text, "Enlarged screenshot")) {
+        window.open(trigger.dataset.viewer, "_blank", "noopener");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-video]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const video = document.createElement("video");
+      video.src = trigger.dataset.video;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", trigger.dataset.caption || "Project demonstration video");
+
+      const fallback = document.createElement("a");
+      fallback.href = trigger.dataset.video;
+      fallback.textContent = "Open the video file";
+      fallback.target = "_blank";
+      fallback.rel = "noopener";
+      const text = document.createDocumentFragment();
+      text.append((trigger.dataset.caption || "") + " ", fallback, ".");
+
+      lastTrigger = trigger;
+      if (openViewer(video, text, "Demonstration video")) {
+        video.play().catch(() => {});
+      } else {
+        window.open(trigger.dataset.video, "_blank", "noopener");
+      }
+    });
+  });
+
+  /* ---------- footer year ---------- */
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 })();

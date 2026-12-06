@@ -1,167 +1,658 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1016" />
-  <meta name="description" content="Anouar Ennaciri — Software engineering student focused on Java/Spring Boot, reliable backends, cloud and DevOps, with an interest in secure software delivery." />
-  <title>Anouar Ennaciri | Software Engineering Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anouar Ennaciri — Software Engineering Student · Backend, Cloud &amp; DevOps</title>
+  <meta name="description" content="Anouar Ennaciri, software engineering student at EMSI Rabat. Backend systems in Java and Spring Boot, Azure infrastructure with Terraform, and CI/CD delivery with GitHub Actions. Flagship projects: PayRail and AzureBoat." />
+  <link rel="canonical" href="https://anouar-ennaciri-portfolio.netlify.app/" />
+  <meta name="theme-color" content="#0c0d0f" />
+  <meta name="color-scheme" content="dark" />
+
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Anouar Ennaciri | Software Engineering Portfolio" />
-  <meta property="og:description" content="Backend Software Engineering · Cloud · DevOps · Security" />
+  <meta property="og:site_name" content="Anouar Ennaciri" />
+  <meta property="og:title" content="Anouar Ennaciri — Software Engineering Student" />
+  <meta property="og:description" content="Backend systems, cloud infrastructure and the delivery pipelines between them. Flagship projects: PayRail and AzureBoat." />
   <meta property="og:url" content="https://anouar-ennaciri-portfolio.netlify.app/" />
-  <meta property="og:image" content="https://anouar-ennaciri-portfolio.netlify.app/assets/profilepic.jpg" />
-  <link rel="icon" type="image/png" href="./favicon-32x32.png" />
+  <meta property="og:image" content="https://anouar-ennaciri-portfolio.netlify.app/assets/img/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Anouar Ennaciri, software engineering student" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;display=swap" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anouar Ennaciri",
+    "jobTitle": "Software Engineering Student",
+    "url": "https://anouar-ennaciri-portfolio.netlify.app/",
+    "email": "mailto:anouar.pitech@gmail.com",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "EMSI — École Marocaine des Sciences de l'Ingénieur" },
+    "sameAs": [
+      "https://github.com/AnouarEnnaciri",
+      "https://www.linkedin.com/in/anouar-ennaciri-223b76374/"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to main content</a>
-  <header class="site-header">
-    <div class="nav-container section-shell">
-      <a class="brand" href="#profile" aria-label="Anouar Ennaciri — back to top"><span class="brand-mark">AE</span><span>Anouar Ennaciri</span></a>
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#professional-experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="mobile-nav">
-        <button class="hamburger-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
-          <span></span><span></span><span></span>
-        </button>
-        <ul id="mobile-menu" class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#professional-experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" /><path d="m4 6.5 8 6.5 8-6.5" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6v12l9.5-6z" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M10 19.5H4.5V14M19.5 4.5 14 10M4.5 19.5 10 14" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 7.5-5 4.5 5 4.5M15 7.5l5 4.5-5 4.5" /></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v12.5H7zM13.5 3.5V8.5h5" /></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Anouar Ennaciri, back to top">
+        <span class="brand-mark" aria-hidden="true">AE</span>
+        <span class="brand-name">Anouar Ennaciri</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="menu-btn-lines" aria-hidden="true"></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
+        <a class="nav-cv" href="assets/CV_PFA_2026_Ennaciri_Anouar.pdf" download="Anouar-Ennaciri-CV.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>CV <span class="nav-cv-meta">PDF</span>
+        </a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section id="profile" class="hero section-shell">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">SOFTWARE ENGINEERING · CLOUD · DEVOPS · SECURITY</p>
-        <h1>Anouar Ennaciri <span class="accent-text">Building reliable backend systems.</span></h1>
-        <p class="hero-subtitle">
-          Computer Science &amp; Networks engineering student at EMSI. I build Java/Spring Boot
-          applications with real-world constraints around data integrity, testing and deployment.
-          Currently developing deeper skills in Cloud, DevOps and secure software delivery.
+  <main id="main" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Software engineering student · EMSI Rabat</p>
+        <h1 id="hero-title" class="hero-name">Anouar <span>Ennaciri</span></h1>
+        <p class="hero-lead">I build backend systems and the cloud delivery around them, and I test how both behave when something fails.</p>
+        <p class="hero-body">
+          Java and Spring Boot on the backend. Terraform, Azure Container Apps and GitHub Actions to ship it.
+          My two flagship projects, a payment ledger and the Azure pipeline that deploys it, are public and
+          documented down to what has not been validated yet.
         </p>
         <div class="hero-actions">
-          <button class="btn btn-primary" type="button" onclick="downloadCV()">Download CV <span aria-hidden="true">↗</span></button>
-          <a class="btn btn-secondary" href="#projects">View Projects <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#work">See the work <svg class="icon" aria-hidden="true"><use href="#i-down" /></svg></a>
+          <a class="btn btn-ghost" href="assets/CV_PFA_2026_Ennaciri_Anouar.pdf" download="Anouar-Ennaciri-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Download CV</a>
         </div>
-        <div class="hero-socials">
-          <a class="social-link" href="https://www.linkedin.com/in/anouar-ennaciri-223b76374/" target="_blank" rel="noopener noreferrer"><img src="./assets/linkedin.png" alt="" class="social-icon" /> LinkedIn</a>
-          <a class="social-link" href="https://github.com/AnouarEnnaciri" target="_blank" rel="noopener noreferrer"><img src="./assets/github.png" alt="" class="social-icon" /> GitHub</a>
-          <a class="social-link" href="mailto:anouar.pitech@gmail.com"><img src="./assets/email.png" alt="" class="social-icon" /> Email</a>
-        </div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="photo-frame"><img src="./assets/profilepic.jpg" alt="Portrait of Anouar Ennaciri" /></div>
-        <div class="photo-caption"><span class="status-dot"></span> Software Engineering · EMSI</div>
-      </div>
-    </section>
-
-    <section id="about" class="section-shell content-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">ABOUT</p>
-        <h2>Engineering first. Tools second.</h2>
-        <p>Software engineering fundamentals, cloud automation and security-minded system design.</p>
-      </div>
-      <div class="about-grid">
-        <article class="about-copy surface reveal">
-          <p>I'm a Computer Science &amp; Networks engineering student building production-style applications across backend, full stack and deployment. My core focus is Java/Spring Boot, API design, transactional data and reliable software architecture.</p>
-          <p>I'm expanding toward DevOps and cloud engineering: infrastructure automation, CI/CD, observability and secure delivery. I aim to understand not just how to write software, but how it behaves when deployed and maintained.</p>
-        </article>
-        <div class="about-facts reveal">
-          <article class="fact-card surface"><span class="fact-label">Education</span><strong>EMSI</strong><p>Engineering Degree in Computer Science &amp; Networks · Expected 2028</p></article>
-          <article class="fact-card surface"><span class="fact-label">Primary Stack</span><strong>Java · Spring Boot</strong><p>PostgreSQL · REST APIs · Docker · CI/CD</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="professional-experience" class="section-shell content-section">
-      <div class="section-heading reveal"><p class="eyebrow">INTERNSHIP</p><h2>Professional Experience</h2></div>
-      <article class="experience-card surface reveal">
-        <div class="experience-topline">
-          <div class="experience-identity">
-            <div class="company-logo-slot"><img src="./assets/al-barid-bank-logo.jpg" alt="Al Barid Bank logo" class="company-logo" /></div>
-            <div><p class="experience-company">Al Barid Bank</p><h3>Software Engineering Intern</h3></div>
-          </div>
-          <span class="experience-date">Summer 2026</span>
-        </div>
-        <p class="experience-summary">Designed and built Fatourati, a back-office module for importing and reconciling financial files within an existing microservices platform, using Spring Boot and Angular.</p>
-        <ul class="experience-points">
-          <li>Developed Spring Boot services backed by Oracle and an Angular interface covering file imports, reconciliation and notices, including Excel export.</li>
-          <li>Implemented the file import flow: TXT/JSON upload, preview, processing and reconciliation results.</li>
-          <li>Containerized five services using Docker and configured a Jenkins build pipeline.</li>
-          <li>Worked within an existing architecture using API Gateway, Eureka, Config Server and JWT/OAuth2 authentication.</li>
-          <li>Also built employee CRUD APIs with Spring Boot and Oracle behind the existing gateway.</li>
+        <ul class="hero-links" aria-label="Profiles and contact">
+          <li><a href="https://github.com/AnouarEnnaciri" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/anouar-ennaciri-223b76374/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></li>
+          <li><a href="mailto:anouar.pitech@gmail.com">anouar.pitech@gmail.com</a></li>
         </ul>
-        <div class="tag-row"><span>Java</span><span>Spring Boot</span><span>Oracle</span><span>Angular</span><span>Docker</span><span>Jenkins</span><span>Eureka</span><span>JWT / OAuth2</span></div>
-      </article>
+      </div>
+
+      <figure class="hero-portrait">
+        <img src="assets/img/portrait-480.webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-800.webp 800w" sizes="(min-width: 960px) 360px, 70vw" width="480" height="576" alt="Portrait of Anouar Ennaciri" fetchpriority="high" />
+        <figcaption><span>Rabat, Morocco</span><span>Engineering cycle, 2023–2028</span></figcaption>
+      </figure>
+
+      <dl class="hero-index">
+        <div>
+          <dt>Focus</dt>
+          <dd>Backend engineering · Cloud &amp; infrastructure as code · DevOps &amp; platform automation · Secure delivery</dd>
+        </div>
+        <div>
+          <dt>Flagship work</dt>
+          <dd>
+            <a href="#payrail"><span class="idx">01</span> PayRail <span class="muted">— payment backend</span></a><br />
+            <a href="#azureboat"><span class="idx">02</span> AzureBoat <span class="muted">— Azure delivery platform</span></a>
+          </dd>
+        </div>
+        <div>
+          <dt>Looking for</dt>
+          <dd>A summer 2027 PFA internship in backend, cloud or platform engineering</dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="skills" class="section-shell content-section">
-      <div class="section-heading reveal"><p class="eyebrow">TECHNICAL SKILLS</p><h2>Focused stack. Built to grow.</h2><p>Technologies used in projects, coursework or professional work. Cloud engineering is an active learning focus.</p></div>
-      <div class="skills-grid">
-        <article class="skill-group surface reveal"><p class="skill-kicker">01 / SOFTWARE</p><h3>Backend Engineering</h3><div class="skill-list"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>Python</span><span>Testing</span><span>JPA / Hibernate</span><span>Microservices</span></div></article>
-        <article class="skill-group surface reveal"><p class="skill-kicker">02 / DATA</p><h3>Databases</h3><div class="skill-list"><span>PostgreSQL</span><span>Oracle</span><span>SQL</span><span>MongoDB</span><span>Transactions</span><span>Flyway</span></div></article>
-        <article class="skill-group surface reveal"><p class="skill-kicker">03 / DELIVERY</p><h3>DevOps &amp; Cloud</h3><div class="skill-list"><span>Docker</span><span>Linux</span><span>GitHub Actions</span><span>Jenkins</span><span>Git / GitHub</span><span>CI/CD</span><span>Azure (learning)</span><span>Terraform (learning)</span></div></article>
-        <article class="skill-group surface reveal"><p class="skill-kicker">04 / PRODUCT</p><h3>Frontend &amp; Security</h3><div class="skill-list"><span>React</span><span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>Authentication</span><span>Authorization</span><span>Secure API Design</span></div></article>
+    <!-- ============ FLAGSHIP WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-label"><span>01</span> Selected work</p>
+          <div>
+            <h2 id="work-title">Two systems, built to be inspected.</h2>
+            <p class="section-intro">A payment backend that treats failure as a normal case, and the Azure delivery platform that provisions, deploys, verifies and tears it down. Each status below says where the evidence comes from.</p>
+          </div>
+        </header>
+
+        <!-- ---------- PAYRAIL ---------- -->
+        <article class="case" id="payrail" aria-labelledby="payrail-title" style="--tint: var(--payrail)">
+          <header class="case-head">
+            <p class="case-index"><span>01</span> / 02</p>
+            <h3 id="payrail-title" class="case-name">PayRail</h3>
+            <p class="case-kicker">Payment transfers &amp; settlement · Java 17 · Spring Boot · PostgreSQL · React</p>
+          </header>
+
+          <div class="case-grid">
+            <figure class="shot">
+              <div class="shot-bar"><span>payrail · client &amp; operations portal</span><span>local build</span></div>
+              <button class="shot-canvas" type="button" data-viewer="assets/img/payrail-portal.webp" data-viewer-w="1309" data-viewer-h="635" data-caption="PayRail — React portal sign-in, with client and operations profiles (local build)." aria-label="Enlarge PayRail screenshot">
+                <img src="assets/img/payrail-portal.webp" width="1309" height="635" loading="lazy" decoding="async" alt="PayRail React portal: sign-in screen with Client Alpha, Client Beta and Operations profiles." />
+                <span class="shot-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand" /></svg> Enlarge</span>
+              </button>
+              <figcaption>Actual application interface, captured from the local React portal.</figcaption>
+            </figure>
+
+            <div class="case-summary">
+              <p class="case-problem">What happens to the money when the database, a worker or the external provider fails halfway through a transfer?</p>
+              <p>PayRail is a transfer and settlement backend built around that question. A timeout from the provider is recorded as an unknown outcome, not a failure; money only moves to a final state on verified evidence, and the ledger must always balance.</p>
+              <dl class="facts">
+                <div><dt>Architecture</dt><dd>Spring Boot modular monolith, separate settlement simulator with its own database</dd></div>
+                <div><dt>Delivery</dt><dd>Docker images on GHCR, GitHub Actions, Terraform for Azure Container Apps</dd></div>
+                <div><dt>Status</dt><dd>Student project. Deployed to Azure for a recorded demo (Nov 2026) and re-verified through AzureBoat (Dec 2026); not permanently hosted.</dd></div>
+              </dl>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://github.com/AnouarEnnaciri/PayRail" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg> Repository</a>
+                <button class="btn btn-ghost" type="button" data-video="assets/payrail-demo.mp4" data-caption="PayRail running on Azure Container Apps — recorded demonstration."><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> Azure demo video</button>
+                <a class="link" href="https://anouarennaciri.github.io/PayRail/" target="_blank" rel="noopener noreferrer">Engineering guide <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="sub-head">Problems solved</h4>
+          <ol class="decisions">
+            <li>
+              <p class="d-problem">Money must never be created or destroyed</p>
+              <p class="d-answer">Double-entry ledger: every movement is a balanced posting, amounts are integer minor units, and database constraints reject anything else.</p>
+            </li>
+            <li>
+              <p class="d-problem">Two transfers hit the same account at once</p>
+              <p class="d-answer">Accounts are locked in a deterministic UUID order, and debit, credit and ledger posting commit in a single transaction, so concurrent transfers serialize safely instead of deadlocking.</p>
+            </li>
+            <li>
+              <p class="d-problem">A client retries after a timeout</p>
+              <p class="d-answer">Idempotency keys are bound to the caller and a SHA-256 hash of the request. A replay returns the original transfer; a different payload under the same key is rejected.</p>
+            </li>
+            <li>
+              <p class="d-problem">The process dies between commit and dispatch</p>
+              <p class="d-answer">Transactional outbox written in the same transaction as the reservation. A worker claims events with leases (<code>SKIP LOCKED</code>), retries, and recovers interrupted work.</p>
+            </li>
+            <li>
+              <p class="d-problem">The provider's answer is unknown</p>
+              <p class="d-answer">Finalization or compensation happens exactly once, enforced by a partial unique index. Settlement callbacks are verified with HMAC-SHA256 and deduplicated.</p>
+            </li>
+            <li>
+              <p class="d-problem">The books drift</p>
+              <p class="d-answer">Reconciliation only detects mismatches. Repairs are separate, audited operations, never a side effect of a check.</p>
+            </li>
+          </ol>
+
+          <details class="study">
+            <summary><span class="study-title">Case study</span><span class="study-meta">Architecture · security · validation · trade-offs</span></summary>
+            <div class="study-body">
+              <section class="study-block study-wide" aria-label="PayRail architecture">
+                <h5>Architecture</h5>
+                <div class="diagram" role="img" aria-label="PayRail architecture. A React portal calls the Spring Boot API, which stores accounts, ledger, transfers and outbox in PostgreSQL. An outbox worker inside the API sends settlement requests to a separate settlement simulator with its own PostgreSQL database. The simulator returns an HMAC-signed callback to the API, which finalizes or compensates exactly once.">
+                  <div class="lane">
+                    <span class="lane-label">Request path</span>
+                    <div class="node"><strong>React portal</strong><span>TypeScript · client &amp; ops roles</span></div>
+                    <span class="edge" aria-hidden="true">HTTPS / JSON</span>
+                    <div class="node node-key"><strong>Spring Boot API</strong><span>account · ledger · transfer · outbox · settlement · reconciliation · security</span></div>
+                    <span class="edge" aria-hidden="true">one transaction</span>
+                    <div class="node"><strong>PostgreSQL 17</strong><span>accounts · ledger · transfers · outbox · Flyway</span></div>
+                  </div>
+                  <div class="lane">
+                    <span class="lane-label">Settlement path</span>
+                    <div class="node"><strong>Outbox worker</strong><span>in the API process · leases · retries</span></div>
+                    <span class="edge" aria-hidden="true">stable request id</span>
+                    <div class="node"><strong>Settlement simulator</strong><span>separate app · own PostgreSQL · fault modes</span></div>
+                    <span class="edge" aria-hidden="true">HMAC-signed callback</span>
+                    <div class="node node-key"><strong>Finalize or compensate</strong><span>exactly once, on evidence</span></div>
+                  </div>
+                </div>
+                <p class="note">A modular monolith rather than microservices: the ledger, transfers and outbox share one transactional boundary. The simulator is separate because it models an external party.</p>
+              </section>
+              <section class="study-block" aria-label="PayRail security">
+                <h5>Security</h5>
+                <ul>
+                  <li>Spring Security with separate client and operations roles; BCrypt password hashing.</li>
+                  <li>CSRF-protected state-changing requests and rate limiting on the public demo profile.</li>
+                  <li>HMAC-SHA256 callback verification with event deduplication.</li>
+                  <li>Multi-stage images running as non-root; secrets supplied through the environment only.</li>
+                  <li>CI gates: Trivy image scanning (fixable HIGH/CRITICAL), CodeQL for Java and TypeScript, dependency review.</li>
+                </ul>
+              </section>
+              <section class="study-block" aria-label="PayRail validation">
+                <h5>Validation</h5>
+                <ul>
+                  <li>27 test classes; integration tests run against real PostgreSQL through Testcontainers, not an in-memory substitute.</li>
+                  <li>Dedicated tests for concurrent transfers, idempotent replays, outbox recovery, signed callbacks, uncertain outcomes and reconciliation.</li>
+                  <li>k6 scenarios for a hot account, an idempotency storm, a settlement outage and backlog recovery, with SQL checks of the financial invariants afterwards.</li>
+                  <li>13 versioned Flyway migrations; backend, simulator and frontend each verified in GitHub Actions.</li>
+                </ul>
+              </section>
+              <section class="study-block" aria-label="PayRail trade-offs and limits">
+                <h5>Trade-offs &amp; limits</h5>
+                <ul>
+                  <li>The settlement provider is simulated; there is no real payment network.</li>
+                  <li>Uncertain outcomes are kept for reconciliation instead of guessing a refund, which leaves some transfers pending longer by design.</li>
+                  <li>Deployed to Azure Container Apps for demonstrations only; environments are torn down afterwards to stay within a student budget.</li>
+                </ul>
+              </section>
+            </div>
+          </details>
+        </article>
+
+        <!-- ---------- AZUREBOAT ---------- -->
+        <article class="case case-mirror" id="azureboat" aria-labelledby="azureboat-title" style="--tint: var(--azureboat)">
+          <header class="case-head">
+            <p class="case-index"><span>02</span> / 02</p>
+            <h3 id="azureboat-title" class="case-name">AzureBoat</h3>
+            <p class="case-kicker">Cloud delivery platform · Terraform · Azure Container Apps · GitHub Actions · OIDC</p>
+          </header>
+
+          <div class="case-grid">
+            <figure class="shot">
+              <div class="shot-bar"><span>azureboat · deployment dashboard</span><span>local preview</span></div>
+              <button class="shot-canvas" type="button" data-viewer="assets/azureboat-dashboard.png" data-viewer-w="940" data-viewer-h="630" data-caption="AzureBoat — deployment dashboard, read-only local preview showing real GitHub data. Infrastructure actions are disabled in this mode." aria-label="Enlarge AzureBoat screenshot">
+                <img src="assets/azureboat-dashboard.png" width="940" height="630" loading="lazy" decoding="async" alt="AzureBoat dashboard overview: PayRail on Azure on demand, lab offline, deploy, redeploy, roll back and tear down controls, and a cost estimate panel." />
+                <span class="shot-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand" /></svg> Enlarge</span>
+              </button>
+              <figcaption>Actual dashboard, read-only local preview with real GitHub data. Not publicly hosted.</figcaption>
+            </figure>
+
+            <div class="case-summary">
+              <p class="case-problem">How do you deploy to the cloud without storing cloud credentials, and prove the deployment actually works?</p>
+              <p>AzureBoat provisions, deploys, verifies, rolls back and tears down containerized applications on Microsoft Azure. Every release goes through a saved Terraform plan, an approval and a verification run; a successful <code>apply</code> alone is never treated as proof.</p>
+              <dl class="facts">
+                <div><dt>Infrastructure</dt><dd>Terraform (AzureRM + AzAPI), Container Apps, Log Analytics, Storage remote state, managed identities</dd></div>
+                <div><dt>Delivery</dt><dd>GitHub Actions with OIDC federation; images deployed by digest from GHCR</dd></div>
+                <div><dt>Status</dt><dd>Student lab. Ran against Azure in December 2026, torn down between sessions, US$10 project budget.</dd></div>
+              </dl>
+              <div class="case-actions">
+                <a class="btn btn-primary" href="https://github.com/AnouarEnnaciri/AzureBoat" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg> Repository</a>
+                <a class="btn btn-ghost" href="https://github.com/AnouarEnnaciri/AzureBoat/tree/main/.github/workflows" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg> Pipeline definitions</a>
+                <a class="link" href="https://github.com/AnouarEnnaciri/AzureBoat/tree/main/infra" target="_blank" rel="noopener noreferrer">Terraform code <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="sub-head">Problems solved</h4>
+          <ol class="decisions">
+            <li>
+              <p class="d-problem">No cloud secrets in CI</p>
+              <p class="d-answer">GitHub OIDC federated with two managed identities: a plan identity that is read-only on infrastructure, and a deploy identity scoped to one resource group. Neither can assign roles; pull requests never get an Azure token.</p>
+            </li>
+            <li>
+              <p class="d-problem">What is approved must be what is applied</p>
+              <p class="d-answer">The plan is saved to private blob storage and its SHA-256 reported. After owner approval, the apply job refuses any file with a different hash and never re-plans; Terraform rejects stale plans.</p>
+            </li>
+            <li>
+              <p class="d-problem">A green apply is not a working app</p>
+              <p class="d-answer">Verification checks the running image digest, revision health, traffic split and endpoints, then runs an idempotence plan that fails on any unexpected drift.</p>
+            </li>
+            <li>
+              <p class="d-problem">A release goes wrong</p>
+              <p class="d-answer">A failed deploy dispatches a rollback to the previous digest. Multiple revision mode keeps earlier revisions available for an emergency traffic shift.</p>
+            </li>
+            <li>
+              <p class="d-problem">Supply-chain trust</p>
+              <p class="d-answer">Images are scanned once and deployed by digest; third-party actions are pinned to commit SHAs; Trivy, Gitleaks, actionlint, ShellCheck and Terraform validation gate every change.</p>
+            </li>
+            <li>
+              <p class="d-problem">A student budget</p>
+              <p class="d-answer">Scale to zero, a daily Log Analytics cap, an approved teardown workflow, and a teardown check that fails if anything billable is left behind.</p>
+            </li>
+          </ol>
+
+          <h4 class="sub-head">What has actually run</h4>
+          <ul class="evidence">
+            <li data-level="azure">
+              <p class="ev-label"><span class="ev-mark" aria-hidden="true"></span>Ran on Azure</p>
+              <p>Terraform deployment of the Container Apps lab; the OIDC plan → approval → apply → verify pipeline; remote state locking and drift detection drills; rollback, traffic-shift (127 s) and full destroy/recreate drills; saved KQL queries on Log Analytics; PayRail deployed and verified end to end (TLS, login, protected endpoints, idempotent transfer).</p>
+            </li>
+            <li data-level="ci">
+              <p class="ev-label"><span class="ev-mark" aria-hidden="true"></span>CI &amp; local rehearsal</p>
+              <p>Application and script tests, image smoke runs and security scans in CI; a Docker rehearsal of the PayRail deployment and a private-CA test of database TLS host verification.</p>
+            </li>
+            <li data-level="preview">
+              <p class="ev-label"><span class="ev-mark" aria-hidden="true"></span>Local preview</p>
+              <p>The dashboard (React, Cloudflare Pages Functions, GitHub sign-in) that dispatches the deploy, rollback and teardown workflows. Shown here in read-only mode; its simulated states exist only for design review.</p>
+            </li>
+            <li data-level="written">
+              <p class="ev-label"><span class="ev-mark" aria-hidden="true"></span>Written, not validated</p>
+              <p>VNet integration (environment creation fails in the current subscription; cause not yet established), private PostgreSQL mode, and a replica-restart alert.</p>
+            </li>
+          </ul>
+
+          <details class="study">
+            <summary><span class="study-title">Case study</span><span class="study-meta">Architecture · security · operations · trade-offs</span></summary>
+            <div class="study-body">
+              <section class="study-block study-wide" aria-label="AzureBoat architecture">
+                <h5>Architecture</h5>
+                <div class="diagram" role="img" aria-label="AzureBoat delivery architecture. Continuous integration runs tests, scans and Terraform validation, then publishes an image to GHCR by digest. A manual release validates the digest, plans with the plan identity through OIDC, waits for owner approval, applies the exact saved plan with the deploy identity, verifies the deployment and requests a rollback on failure. Azure hosts remote state in a storage account and a lab resource group with a Container Apps environment and Log Analytics.">
+                  <div class="lane">
+                    <span class="lane-label">CI · every change</span>
+                    <div class="node"><strong>Tests &amp; scans</strong><span>pytest · Trivy · Gitleaks · actionlint · terraform validate</span></div>
+                    <span class="edge" aria-hidden="true">main only</span>
+                    <div class="node"><strong>GHCR</strong><span>image published by digest</span></div>
+                  </div>
+                  <div class="lane">
+                    <span class="lane-label">Release · manual, main only</span>
+                    <div class="node"><strong>Plan</strong><span>OIDC → plan identity · saved plan + SHA-256</span></div>
+                    <span class="edge" aria-hidden="true">owner approval</span>
+                    <div class="node node-key"><strong>Apply exact plan</strong><span>OIDC → deploy identity · hash check</span></div>
+                    <span class="edge" aria-hidden="true">then</span>
+                    <div class="node"><strong>Verify</strong><span>digest · revision · traffic · drift · rollback on failure</span></div>
+                  </div>
+                  <div class="lane">
+                    <span class="lane-label">Azure</span>
+                    <div class="node"><strong>Remote state</strong><span>Storage · Entra-only · lease locking · versioning</span></div>
+                    <span class="edge" aria-hidden="true">manages</span>
+                    <div class="node node-key"><strong>Lab resource group</strong><span>Container Apps environment · apps · Log Analytics</span></div>
+                  </div>
+                </div>
+                <p class="note">Resource groups, identities and role assignments live in a separate bootstrap configuration that the pipeline itself can never change.</p>
+              </section>
+              <section class="study-block" aria-label="AzureBoat security">
+                <h5>Security</h5>
+                <ul>
+                  <li>No client secrets anywhere; federated credentials bound to GitHub Environments on <code>main</code>.</li>
+                  <li>State storage uses Entra ID only, with Shared Key access disabled.</li>
+                  <li>Saved plans never leave private storage; subscription and tenant identifiers are redacted from job summaries.</li>
+                  <li>User input reaches scripts only through environment variables, never interpolated into commands.</li>
+                </ul>
+              </section>
+              <section class="study-block" aria-label="AzureBoat operations">
+                <h5>Operations</h5>
+                <ul>
+                  <li>Deploy, rollback and teardown share one queued concurrency group, so runs wait instead of colliding.</li>
+                  <li>Structured JSON logs with request IDs in Log Analytics, queried through saved KQL for errors per revision, probe failures and startup issues.</li>
+                  <li>Measured drills: traffic shift back in 127 s; full recreate in about 7 minutes.</li>
+                </ul>
+              </section>
+              <section class="study-block" aria-label="AzureBoat trade-offs and limits">
+                <h5>Trade-offs &amp; limits</h5>
+                <ul>
+                  <li>The plan identity needs write access to state for locking; blob versioning and the hash check limit the damage it could do.</li>
+                  <li>State storage accepts public network traffic because hosted runners have no fixed addresses; access still requires an Entra token.</li>
+                  <li>Rollback restores the image, not the database: migrations only move forward.</li>
+                  <li>A lab, not a production platform: one region, one environment, torn down after each session.</li>
+                </ul>
+              </section>
+            </div>
+          </details>
+        </article>
       </div>
     </section>
 
-    <section id="projects" class="section-shell content-section">
-      <div class="section-heading reveal"><p class="eyebrow">PORTFOLIO</p><h2>Selected Projects</h2><p>Engineering projects demonstrating backend reliability, product development and delivery.</p></div>
-      <div class="projects-grid">
-        <!-- PAYRAIL: FIRST / FEATURED -->
-        <article id="payrail-project" class="project-card project-featured surface reveal">
-          <div class="project-media payrail-media"><img src="./assets/PayRail.png" alt="Screenshot of the PayRail payments application interface" loading="lazy" decoding="async" /></div>
-          <div class="project-body">
-            <div class="project-meta"><span>FEATURED PROJECT</span><span>BACKEND ENGINEERING · PAYMENTS</span></div>
-            <h3>PayRail</h3>
-            <p>Production-style payments platform with a double-entry ledger, atomic transfers, idempotency, concurrency control, transactional outbox processing and settlement reconciliation. Validated with integration tests and automated CI.</p>
-            <div class="tag-row"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span><span>Docker</span><span>Testcontainers</span><span>GitHub Actions</span></div>
-            <div class="project-actions"><a class="project-btn project-btn-primary" href="https://github.com/AnouarEnnaciri/PayRail" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="project-btn project-btn-secondary" href="./assets/payrail-demo.mp4" target="_blank" rel="noopener noreferrer">Watch Azure Demo <span aria-hidden="true">↗</span></a></div>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-label"><span>02</span> Experience</p>
+          <h2 id="experience-title">Professional experience</h2>
+        </header>
+
+        <article class="role">
+          <div class="role-meta">
+            <img src="assets/al-barid-bank-logo.jpg" width="56" height="56" alt="" class="role-logo" loading="lazy" />
+            <p class="role-date">Jul – Aug 2026</p>
+            <p class="role-place">Rabat, Morocco</p>
+          </div>
+          <div class="role-body">
+            <h3>Software Engineering Intern <span class="role-at">· Al Barid Bank</span></h3>
+            <p class="role-team">Backend &amp; microservices</p>
+            <p class="role-summary">Worked on Fatourati, a back-office module for importing and reconciling financial files, inside the bank's existing microservices environment.</p>
+            <ul class="role-points">
+              <li>Developed Spring Boot services backed by Oracle for financial file import, processing and reconciliation.</li>
+              <li>Built the import flow end to end: TXT and JSON upload, preview, processing and reconciliation results, with an Angular interface and Excel export.</li>
+              <li>Integrated with the platform already in place, including its gateway, service discovery, centralized configuration and JWT/OAuth2 security.</li>
+              <li>Containerized the module's services with Docker and set up a Jenkins pipeline for the Maven builds and Docker images.</li>
+              <li>Also delivered employee management APIs with Spring Boot and Oracle behind the existing gateway.</li>
+            </ul>
+            <p class="stack-line"><span>Java</span><span>Spring Boot</span><span>Oracle</span><span>Angular</span><span>Docker</span><span>Jenkins</span></p>
           </div>
         </article>
-        <article class="project-card surface reveal">
-          <div class="project-media compact"><img src="./assets/sentinel-hse.png" alt="Sentinel HSE dashboard interface" loading="lazy" /></div>
-          <div class="project-body"><div class="project-meta"><span>FULL STACK · BACKEND</span></div><h3>Sentinel HSE</h3><p>Incident management platform with five roles, JWT authentication, a six-stage workflow, corrective actions, notifications, analytics, file uploads and exports. Deployed on Fly.io, Vercel and Neon.</p><div class="tag-row"><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>JWT</span><span>Tailwind</span></div><div class="project-actions"><a class="project-btn project-btn-primary" href="https://hse-plaftorm-projet-hadk.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a class="project-btn project-btn-secondary" href="https://github.com/AnouarEnnaciri/HSE-plaftorm-Projet" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
-        <article class="project-card surface reveal">
-          <div class="project-media compact"><img src="./assets/project-1.png" alt="Lift and Drip storefront interface" loading="lazy" /></div>
-          <div class="project-body"><div class="project-meta"><span>FULL STACK</span></div><h3>Lift &amp; Drip E-Commerce</h3><p>MERN e-commerce platform featuring JWT authentication, product search, cart, checkout, order history and admin dashboard. Deployed on Vercel with MongoDB Atlas.</p><div class="tag-row"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Redux</span></div><div class="project-actions"><a class="project-btn project-btn-primary" href="https://lift-and-drip-ecommerce-l52u.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a class="project-btn project-btn-secondary" href="https://github.com/AnouarEnnaciri/lift-and-drip-ecommerce" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
-        <article class="project-card surface reveal">
-          <div class="project-media compact jobtech-media"><img src="./assets/jobtech.PNG" alt="JobTech Solutions portal interface" loading="lazy" /></div>
-          <div class="project-body"><div class="project-meta"><span>PYTHON · APPLIED AI</span></div><h3>JobTech Solutions</h3><p>Django job portal with CV parsing, AI-assisted matching, interview scheduling, exports and notifications. Deployed on PythonAnywhere.</p><div class="tag-row"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>spaCy</span></div><div class="project-actions"><a class="project-btn project-btn-primary" href="https://AnouarEnnaciri.pythonanywhere.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a class="project-btn project-btn-secondary" href="https://github.com/AnouarEnnaciri/JobTechSolutions" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
-        <article class="project-card surface reveal">
-          <div class="project-media compact"><img src="./assets/project-4.png" alt="Cabinet Dentaire clinic management interface" loading="lazy" /></div>
-          <div class="project-body"><div class="project-meta"><span>JAVA</span></div><h3>Cabinet Dentaire</h3><p>Role-based dental clinic system with appointment scheduling, medical records, invoices, PDF certificates and statistics. Deployed on Render.</p><div class="tag-row"><span>Java 17</span><span>JSP / Servlets</span><span>SQLite</span><span>JDBC</span><span>MVC</span></div><div class="project-actions"><a class="project-btn project-btn-primary" href="https://cabinet-dentaire-java.onrender.com" target="_blank" rel="noopener noreferrer">Live Demo ↗</a><a class="project-btn project-btn-secondary" href="https://github.com/AnouarEnnaciri/cabinet-dentaire-java" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        </article>
       </div>
     </section>
 
-    <section id="contact" class="section-shell contact-section">
-      <div class="contact-panel surface reveal">
-        <div><p class="eyebrow">CONTACT</p><h2>Get In Touch</h2><p>Seeking a Summer 2027 PFA internship in DevOps, Cloud Engineering or platform automation. Also interested in backend systems and secure software delivery.</p></div>
-        <div class="contact-actions"><a class="btn btn-primary" href="mailto:anouar.pitech@gmail.com">Email Me ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/anouar-ennaciri-223b76374/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-label"><span>03</span> Capabilities</p>
+          <div>
+            <h2 id="capabilities-title">What I can do, and where I've done it.</h2>
+            <p class="section-intro">Grouped by engineering area. <strong>Used</strong> means applied in a project or at work; <strong>learning</strong> means not yet demonstrated.</p>
+          </div>
+        </header>
+
+        <div class="caps">
+          <article class="cap">
+            <h3>Software engineering</h3>
+            <p>Layered Spring Boot services, REST API design, modular boundaries and explicit state machines for long-running workflows.</p>
+            <dl>
+              <div><dt>Used</dt><dd>Java 17, Spring Boot, Spring Data JPA, Maven, Python (FastAPI, Django), Node.js / Express, JUnit, Testcontainers, pytest, k6</dd></div>
+              <div><dt>Learning</dt><dd>Applied AI engineering</dd></div>
+              <div><dt>Seen in</dt><dd>PayRail · Al Barid Bank · Sentinel HSE</dd></div>
+            </dl>
+          </article>
+          <article class="cap">
+            <h3>Databases &amp; data integrity</h3>
+            <p>Constraints, transactions, row locking and versioned migrations treated as part of the design, not added afterwards.</p>
+            <dl>
+              <div><dt>Used</dt><dd>PostgreSQL, Oracle, SQL, Flyway, MongoDB</dd></div>
+              <div><dt>Seen in</dt><dd>PayRail ledger · Fatourati reconciliation</dd></div>
+            </dl>
+          </article>
+          <article class="cap">
+            <h3>Cloud &amp; infrastructure</h3>
+            <p>Terraform-managed Azure environments, from bootstrap identities and remote state to Container Apps and Log Analytics.</p>
+            <dl>
+              <div><dt>Used</dt><dd>Microsoft Azure (Container Apps, Log Analytics, Storage, managed identities), Terraform, Neon PostgreSQL</dd></div>
+              <div><dt>Learning</dt><dd>Azure virtual networking, private database access</dd></div>
+              <div><dt>Seen in</dt><dd>AzureBoat · PayRail</dd></div>
+            </dl>
+          </article>
+          <article class="cap">
+            <h3>DevOps &amp; automation</h3>
+            <p>Pipelines with approval gates, digest-pinned releases, automated verification, rollback and teardown.</p>
+            <dl>
+              <div><dt>Used</dt><dd>GitHub Actions, Docker, Docker Compose, GHCR, Jenkins, Bash, Linux, Git</dd></div>
+              <div><dt>Learning</dt><dd>Alerting and deeper observability</dd></div>
+              <div><dt>Seen in</dt><dd>AzureBoat · PayRail · Al Barid Bank</dd></div>
+            </dl>
+          </article>
+          <article class="cap">
+            <h3>Security &amp; reliability</h3>
+            <p>Federated identity instead of stored secrets, least-privilege roles, signed callbacks, idempotency, and scanning in CI.</p>
+            <dl>
+              <div><dt>Used</dt><dd>OIDC, Spring Security, JWT / OAuth2, BCrypt, CSRF protection, HMAC-SHA256, Trivy, Gitleaks, CodeQL, Dependabot</dd></div>
+              <div><dt>Seen in</dt><dd>AzureBoat · PayRail</dd></div>
+            </dl>
+          </article>
+          <article class="cap">
+            <h3>Frontend</h3>
+            <p>Interfaces that make a backend's state understandable: portals, back-office screens and operational dashboards.</p>
+            <dl>
+              <div><dt>Used</dt><dd>React, TypeScript, Angular, Vite, Tailwind CSS, JavaScript</dd></div>
+              <div><dt>Seen in</dt><dd>PayRail · AzureBoat · Al Barid Bank · Sentinel HSE</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADDITIONAL PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-label"><span>04</span> More projects</p>
+          <h2 id="projects-title">Earlier and secondary projects</h2>
+        </header>
+
+        <div class="minor-grid">
+          <article class="minor">
+            <figure class="minor-shot">
+              <button class="shot-canvas" type="button" data-viewer="assets/img/sentinel-hse.webp" data-viewer-w="1280" data-viewer-h="710" data-caption="Sentinel HSE — sign-in page with role-based demonstration accounts." aria-label="Enlarge Sentinel HSE screenshot">
+                <img src="assets/img/sentinel-hse.webp" width="1280" height="710" loading="lazy" decoding="async" alt="Sentinel HSE sign-in page with demonstration accounts for HSE manager, technician and employee roles." />
+                <span class="shot-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand" /></svg> Enlarge</span>
+              </button>
+            </figure>
+            <div class="minor-body">
+              <p class="minor-kicker">Full stack · final-year (PFA) project</p>
+              <h3>Sentinel HSE</h3>
+              <p>Incident management for health, safety and environment teams: five roles, JWT authentication, a six-stage incident workflow, corrective actions, comments, file attachments, analytics and exports.</p>
+              <p class="stack-line"><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>JWT</span><span>Fly.io · Vercel · Neon</span></p>
+              <p class="minor-links">
+                <a href="https://hse-plaftorm-projet-hadk.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                <a href="https://github.com/AnouarEnnaciri/HSE-plaftorm-Projet" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <article class="minor">
+            <figure class="minor-shot">
+              <button class="shot-canvas" type="button" data-viewer="assets/img/jobtech.webp" data-viewer-w="1280" data-viewer-h="827" data-caption="JobTech Solutions — home page with job search." aria-label="Enlarge JobTech Solutions screenshot">
+                <img src="assets/img/jobtech.webp" width="1280" height="827" loading="lazy" decoding="async" alt="JobTech Solutions home page with job search and popular job categories." />
+                <span class="shot-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand" /></svg> Enlarge</span>
+              </button>
+            </figure>
+            <div class="minor-body">
+              <p class="minor-kicker">Python · NLP</p>
+              <h3>JobTech Solutions</h3>
+              <p>Django job portal with automated CV parsing using spaCy, candidate-to-offer match scoring, interview scheduling, exports and notifications.</p>
+              <p class="stack-line"><span>Django</span><span>Python</span><span>PostgreSQL</span><span>spaCy</span></p>
+              <p class="minor-links">
+                <a href="https://github.com/AnouarEnnaciri/JobTechSolutions" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="archive-head">Archive</h3>
+        <ul class="archive">
+          <li>
+            <img src="assets/img/lift-and-drip.webp" width="960" height="583" loading="lazy" decoding="async" alt="" class="archive-thumb" />
+            <div class="archive-main">
+              <h4>Lift &amp; Drip</h4>
+              <p>MERN e-commerce store with JWT authentication, search, cart, checkout, order history and an admin dashboard.</p>
+            </div>
+            <p class="archive-stack">React · Redux · Express · MongoDB</p>
+            <p class="archive-links">
+              <a href="https://lift-and-drip-ecommerce-l52u.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Lift &amp; Drip live demo">Live <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+              <a href="https://github.com/AnouarEnnaciri/lift-and-drip-ecommerce" target="_blank" rel="noopener noreferrer" aria-label="Lift &amp; Drip source code">Source <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+            </p>
+          </li>
+          <li>
+            <img src="assets/img/cabinet-dentaire.webp" width="960" height="503" loading="lazy" decoding="async" alt="" class="archive-thumb" />
+            <div class="archive-main">
+              <h4>Cabinet Dentaire</h4>
+              <p>Role-based dental clinic management: appointments, medical records, invoices, PDF certificates and statistics.</p>
+            </div>
+            <p class="archive-stack">Java 17 · JSP / Servlets · JDBC · SQLite</p>
+            <p class="archive-links">
+              <a href="https://github.com/AnouarEnnaciri/cabinet-dentaire-java" target="_blank" rel="noopener noreferrer" aria-label="Cabinet Dentaire source code">Source <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-label"><span>05</span> About</p>
+          <h2 id="about-title">How I work</h2>
+        </header>
+
+        <div class="about">
+          <div class="about-text">
+            <p>I'm a fourth-year engineering student in Computer Science &amp; Networks at EMSI Rabat. I'm drawn to the parts of software that have to stay correct under pressure: moving money, shipping releases, granting permissions, recovering from failure.</p>
+            <p>My projects usually start from a failure scenario and work backwards: what must stay true, how to prove it, and what the system should do when it can't. I'm building breadth deliberately, from backend engineering to the infrastructure, pipelines and security controls around it, and toward applied AI as my experience grows.</p>
+          </div>
+
+          <figure class="motto">
+            <blockquote><p>Build like an engineer, investigate like a scientist, and think like an inventor.</p></blockquote>
+            <ol class="motto-list">
+              <li><span>Engineer</span> Start from constraints and failure modes, and let the database enforce what it can.</li>
+              <li><span>Scientist</span> Nothing is called deployed, tested or measured without a dated run and real output.</li>
+              <li><span>Inventor</span> Look for the simpler mechanism: a hash check instead of trust, a digest instead of a tag.</li>
+            </ol>
+          </figure>
+
+          <dl class="about-facts">
+            <div>
+              <dt>Education</dt>
+              <dd><strong>EMSI Rabat</strong> — Engineering cycle in Computer Science &amp; Networks, 2023–2028 (expected). Software architecture, systems &amp; networks, information security, database administration.</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Arabic and English (fluent), French (proficient)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div>
+          <p class="section-label"><span>06</span> Contact</p>
+          <h2 id="contact-title">Let's talk.</h2>
+          <p class="contact-lead">I'm looking for a summer 2027 PFA internship in backend, cloud or platform engineering. The fastest way to reach me is email.</p>
+        </div>
+        <ul class="contact-list">
+          <li><a href="mailto:anouar.pitech@gmail.com"><span class="cl-label">Email</span><span class="cl-value">anouar.pitech@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/anouar-ennaciri-223b76374/" target="_blank" rel="noopener noreferrer"><span class="cl-label">LinkedIn</span><span class="cl-value">anouar-ennaciri</span><svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></li>
+          <li><a href="https://github.com/AnouarEnnaciri" target="_blank" rel="noopener noreferrer"><span class="cl-label">GitHub</span><span class="cl-value">AnouarEnnaciri</span><svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a></li>
+          <li><a href="assets/CV_PFA_2026_Ennaciri_Anouar.pdf" download="Anouar-Ennaciri-CV.pdf"><span class="cl-label">CV</span><span class="cl-value">Download PDF · 118 KB</span><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg></a></li>
+        </ul>
       </div>
     </section>
   </main>
-  <footer class="site-footer section-shell"><p>© 2026 Anouar Ennaciri.</p><a href="#profile">Back to top ↑</a></footer>
-  <!-- Existing script.js in your portfolio handles the mobile menu, CV, and scroll reveals. -->
-  <script src="script.js"></script>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© <span id="year">2026</span> Anouar Ennaciri</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged screenshot">
+    <div class="viewer-inner">
+      <button class="viewer-close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+      <figure>
+        <div class="viewer-media" id="viewer-media"></div>
+        <figcaption id="viewer-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
 </body>
 </html>

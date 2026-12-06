@@ -1,0 +1,19 @@
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies and local tooling
+node_modules/
+package-lock.json
+.netlify/
+
+# Private working material: kept locally, never published
+*.md
+!/README.md
+scratch/
+notes/
+private/
+*.log
