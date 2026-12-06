@@ -4,7 +4,7 @@
   const header = document.getElementById("site-header");
   const menuBtn = document.getElementById("menu-btn");
   const nav = document.getElementById("primary-nav");
-  const desktop = window.matchMedia("(min-width: 960px)");
+  const desktop = window.matchMedia("(min-width: 900px)");
 
   /* ---------- mobile menu ---------- */
 
@@ -154,6 +154,7 @@
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
+      if (trigger.dataset.poster) video.poster = trigger.dataset.poster;
       video.setAttribute("aria-label", trigger.dataset.caption || "Project demonstration video");
 
       const fallback = document.createElement("a");
