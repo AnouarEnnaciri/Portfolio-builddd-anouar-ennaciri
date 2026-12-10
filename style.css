@@ -844,6 +844,12 @@ main:focus { outline: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
+/* ---------- Desktop compact scale ---------- */
+/* Match the preferred 80% desktop view without changing mobile layout. */
+@media screen and (min-width: 1100px) {
+  html { zoom: 0.8; }
+}
+
 @media print {
   .site-header, .skip-link, .hero-actions, .viewer, .zoom, .play { display: none !important; }
   body { background: #fff; color: #000; }
