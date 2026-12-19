@@ -349,6 +349,9 @@ main:focus { outline: none; }
 .portrait img {
   position: relative;
   width: 100%;
+  aspect-ratio: 800 / 860; /* trims the sky above the head */
+  object-fit: cover;
+  object-position: bottom;
   border-radius: var(--radius);
 }
 .portrait::before {
@@ -379,7 +382,7 @@ main:focus { outline: none; }
 }
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; }
-  .portrait { width: min(100%, 400px); justify-self: end; margin-right: 14px; }
+  .portrait { width: min(100%, 400px); justify-self: end; align-self: center; margin-right: 14px; }
 }
 @media (min-width: 1100px) {
   .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -670,6 +673,21 @@ main:focus { outline: none; }
 }
 .role-points li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
 
+/* accent bar that draws in when the role scrolls into view */
+.role { position: relative; padding-left: 20px; }
+.role::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+  transform-origin: top;
+  transition: transform 0.9s var(--ease);
+}
+.js .role:not(.is-seen)::before { transform: scaleY(0); }
+
 @media (min-width: 900px) {
   .role { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: 32px; }
   .role-points { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
@@ -845,9 +863,9 @@ main:focus { outline: none; }
 }
 
 /* ---------- Desktop compact scale ---------- */
-/* Match the preferred 80% desktop view without changing mobile layout. */
+/* Match the preferred 85% desktop view without changing mobile layout. */
 @media screen and (min-width: 1100px) {
-  html { zoom: 0.8; }
+  html { zoom: 0.85; }
 }
 
 @media print {

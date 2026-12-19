@@ -72,8 +72,8 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
         <ul>
-          <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -121,11 +121,41 @@
       </div>
     </section>
 
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section-raised" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <header class="sec-head">
+          <p class="sec-index"><span>01</span> Experience</p>
+          <h2 id="experience-title">Professional Experience</h2>
+        </header>
+
+        <article class="role">
+          <div class="role-meta">
+            <img src="assets/al-barid-bank-logo.jpg" width="64" height="64" alt="Al Barid Bank logo" class="role-logo" loading="lazy" />
+            <p class="role-when">Jul – Aug 2026</p>
+            <p class="role-where">Rabat, Morocco</p>
+          </div>
+          <div class="role-body">
+            <h3>Software Engineering Intern</h3>
+            <p class="role-company">Al Barid Bank · Backend &amp; Microservices</p>
+            <p class="role-summary">Worked on Fatourati, a back-office module for importing and reconciling financial files.</p>
+            <ul class="role-points">
+              <li>Built Spring Boot services on Oracle for financial file import, processing and reconciliation.</li>
+              <li>Developed the Angular import flow: upload, preview, results and Excel export.</li>
+              <li>Integrated with the existing microservices platform and its JWT/OAuth2 security.</li>
+              <li>Containerized the services with Docker and set up a Jenkins build pipeline.</li>
+            </ul>
+            <p class="stack">Java · Spring Boot · Oracle · Angular · Docker · Jenkins</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ FEATURED PROJECTS ============ -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="shell">
         <header class="sec-head">
-          <p class="sec-index"><span>01</span> Projects</p>
+          <p class="sec-index"><span>02</span> Projects</p>
           <h2 id="projects-title">Featured Engineering Projects</h2>
         </header>
 
@@ -322,36 +352,6 @@
               </section>
             </div>
           </details>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section section-raised" id="experience" aria-labelledby="experience-title">
-      <div class="shell">
-        <header class="sec-head">
-          <p class="sec-index"><span>02</span> Experience</p>
-          <h2 id="experience-title">Professional Experience</h2>
-        </header>
-
-        <article class="role">
-          <div class="role-meta">
-            <img src="assets/al-barid-bank-logo.jpg" width="64" height="64" alt="Al Barid Bank logo" class="role-logo" loading="lazy" />
-            <p class="role-when">Jul – Aug 2026</p>
-            <p class="role-where">Rabat, Morocco</p>
-          </div>
-          <div class="role-body">
-            <h3>Software Engineering Intern</h3>
-            <p class="role-company">Al Barid Bank · Backend &amp; Microservices</p>
-            <p class="role-summary">Worked on Fatourati, a back-office module for importing and reconciling financial files.</p>
-            <ul class="role-points">
-              <li>Built Spring Boot services on Oracle for financial file import, processing and reconciliation.</li>
-              <li>Developed the Angular import flow: upload, preview, results and Excel export.</li>
-              <li>Integrated with the existing microservices platform and its JWT/OAuth2 security.</li>
-              <li>Containerized the services with Docker and set up a Jenkins build pipeline.</li>
-            </ul>
-            <p class="stack">Java · Spring Boot · Oracle · Angular · Docker · Jenkins</p>
-          </div>
         </article>
       </div>
     </section>

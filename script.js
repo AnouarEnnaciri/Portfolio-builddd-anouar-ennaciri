@@ -90,6 +90,25 @@
     }
   }
 
+  /* ---------- experience highlight ---------- */
+
+  const role = document.querySelector(".role");
+  if (role) {
+    if ("IntersectionObserver" in window) {
+      const seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          role.classList.add("is-seen");
+          seen.disconnect();
+        },
+        { threshold: 0.25 }
+      );
+      seen.observe(role);
+    } else {
+      role.classList.add("is-seen");
+    }
+  }
+
   /* ---------- screenshot and video viewer ---------- */
 
   const viewer = document.getElementById("viewer");
